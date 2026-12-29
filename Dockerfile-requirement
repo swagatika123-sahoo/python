@@ -1,0 +1,21 @@
+FROM python:2.7
+
+USER root
+
+# Create a working directory inside the image
+WORKDIR /app/python
+
+# Copy the files from the build folder on your machine into the image
+COPY . .
+
+# List the files inside /app/python
+RUN ls -ltr
+
+# Install the Python libraries
+RUN pip install -r requirements.txt
+
+# Document the port the app uses
+EXPOSE 8080
+
+# Start the application
+CMD ["gunicorn", "-b", "0.0.0.0:8080", "-c", "gunicorn.conf.py", "main:app"]
